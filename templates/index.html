@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner de Logs IP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-search"></i> Scanner de Logs IP</h1>
+            <p>Extraire toutes les adresses IP d'un fichier de logs, peu importe le format</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Section Upload -->
+            <section class="upload-section">
+                <div class="upload-box">
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="file-input-container">
+                            <input type="file" id="fileInput" name="file" accept=".txt,.log" required>
+                            <label for="fileInput" class="file-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choisir un fichier de logs</span>
+                                <small>Formats supportés: .txt, .log (max 16MB)</small>
+                            </label>
+                        </div>
+                        <button type="submit" class="scan-btn" disabled>
+                            <i class="fas fa-cogs"></i>
+                            Scanner le fichier
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Bouton de test -->
+                <div class="test-section">
+                    <button id="testBtn" class="test-btn">
+                        <i class="fas fa-flask"></i>
+                        Tester avec un exemple
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loader -->
+            <div id="loader" class="loader hidden">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Analyse en cours...</p>
+            </div>
+
+            <!-- Section Résultats -->
+            <section id="results" class="results-section hidden">
+                <h2><i class="fas fa-chart-bar"></i> Résultats de l'analyse</h2>
+                
+                <!-- Statistiques -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-hashtag"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="totalUnique">0</span>
+                            <span class="stat-label">IPs uniques</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-list-ol"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="totalOccurrences">0</span>
+                            <span class="stat-label">Total occurrences</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-network-wired"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="ipv4Count">0</span>
+                            <span class="stat-label">IPv4</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-globe"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="ipv6Count">0</span>
+                            <span class="stat-label">IPv6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IPs les plus fréquentes -->
+                <div id="frequentIps" class="frequent-ips hidden">
+                    <h3><i class="fas fa-fire"></i> IPs les plus fréquentes</h3>
+                    <div id="frequentList" class="frequent-list"></div>
+                </div>
+
+                <!-- Liste complète des IPs -->
+                <div class="ip-list-container">
+                    <div class="ip-list-header">
+                        <h3><i class="fas fa-list"></i> Toutes les adresses IP trouvées</h3>
+                        <button id="copyBtn" class="copy-btn">
+                            <i class="fas fa-copy"></i>
+                            Copier la liste
+                        </button>
+                    </div>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Rechercher une IP...">
+                    </div>
+                    
+                    <div id="ipList" class="ip-list"></div>
+                </div>
+            </section>
+
+            <!-- Section d'erreur -->
+            <div id="errorMessage" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText"></span>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Scanner de logs IP - Extrait les adresses IPv4 et IPv6 de tout fichier de logs</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

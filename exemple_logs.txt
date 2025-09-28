@@ -1,0 +1,25 @@
+192.168.1.1 - - [25/Dec/2023:10:00:00 +0000] "GET / HTTP/1.1" 200 1234 "https://example.com" "Mozilla/5.0"
+10.0.0.1 - admin [25/Dec/2023:10:01:15 +0000] "POST /login HTTP/1.1" 200 856
+[ERROR] 2023-12-25 10:02:30 - Failed connection from 172.16.0.100 - Connection timeout
+INFO: User login successful from IP: 203.0.113.5 at 10:03:45
+2023-12-25T10:04:22Z [WARN] Suspicious activity detected from source 198.51.100.42
+192.168.1.1 - - [25/Dec/2023:10:05:10 +0000] "GET /admin HTTP/1.1" 403 234
+Dec 25 10:06:33 server sshd[12345]: Failed password for root from 10.0.0.50 port 22 ssh2
+2001:0db8:85a3:0000:0000:8a2e:0370:7334 - IPv6 connection established
+172.16.0.100 attempting brute force attack - blocked
+[25/Dec/2023:10:08:00 +0000] 192.168.1.100 "User logout" status=success
+10.0.0.1 - - [25/Dec/2023:10:09:15 +0000] "GET /api/data HTTP/1.1" 500 0
+ERROR 2023-12-25 10:10:30: Database connection failed from 203.0.113.5
+firewall: ACCEPT IN=eth0 OUT= SRC=198.51.100.42 DST=192.168.1.1 PROTO=TCP
+Invalid login attempt from unknown IP: 172.16.254.1
+2023-12-25 10:12:45 [INFO] Load balancer health check from 10.0.0.2 - OK
+fe80::1%lo0 - IPv6 local link connection
+192.168.1.1 - webuser [25/Dec/2023:10:14:00 +0000] "GET /images/logo.png HTTP/1.1" 200 5678
+Application started successfully on 127.0.0.1:8080
+Network scan detected from multiple IPs: 172.16.0.100, 172.16.0.101, 172.16.0.102
+2023-12-25 10:16:22 [ERROR] API rate limit exceeded for client 203.0.113.5 (100 req/min)
+172.16.0.100 - - [25/Dec/2023:10:17:30 +0000] "GET /admin/users HTTP/1.1" 401 123
+Nginx access log: 10.0.0.1 "GET /status HTTP/1.1" 200 45 0.001
+[SECURITY] Potential SQL injection from IP 198.51.100.42 - Query blocked
+2001:db8::1 connecting via IPv6 protocol
+192.168.1.1 user session expired, redirecting to login
